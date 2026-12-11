@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Generate Xcode project
         run: |
@@ -25,7 +25,11 @@ jobs:
             -sdk iphoneos \
             SYMROOT="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build
+            build > build.log 2>&1 || {
+              grep -E "error:|Error " build.log | sort -u | head -40 | while IFS= read -r line; do echo "::error::$line"; done
+              tail -30 build.log
+              exit 1
+            }
 
       - name: Package IPA
         run: |
