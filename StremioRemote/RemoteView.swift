@@ -65,7 +65,7 @@ struct RemoteView: View {
                     Button { tap(Key.ok) } label: {
                         Text("OK").font(.headline)
                             .frame(width: 84, height: 84)
-                            .backgcircleButton(Circle().fill(Color.accentColor))
+                            .background(Circle().fill(Color.accentColor))
                             .foregroundStyle(.white)
                     }
                     arrow("chevron.right", Key.right)
@@ -88,7 +88,7 @@ struct RemoteView: View {
         Button { tap(code) } label: {
             Image(systemName: icon).font(big ? .title2 : .title3)
                 .frame(width: big ? 72 : 58, height: big ? 72 : 58)
-                .backgcircleButton(Circle().fill(Color.white.opacity(0.1)))
+                .background(Circle().fill(Color.white.opacity(0.1)))
         }
         .foregroundStyle(.primary)
     }
