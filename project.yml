@@ -1,0 +1,33 @@
+name: StremioRemote
+options:
+  bundleIdPrefix: com.stremioremote
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  StremioRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: StremioRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stremioremote.app
+        PRODUCT_NAME: StremioRemote
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
+    info:
+      path: StremioRemote/Info.plist
+      properties:
+        CFBundleDisplayName: Stremio Remote
+        NSLocalNetworkUsageDescription: Used to send movies and shows to Stremio on your Android TV.
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
